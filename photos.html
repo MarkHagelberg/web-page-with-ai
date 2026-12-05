@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Photos of the barns and dairy herd at Haljava OÜ in Estonia.">
+  <meta name="theme-color" content="#f5f5ec">
+  <title>Photos | Haljava OÜ</title>
+  <link rel="stylesheet" href="assets/compiled/css/app.css">
+  <style>
+    :root {
+      --farm-paper: #f5f5ec;
+      --farm-panel: #fdfcf7;
+      --farm-ink: #23281e;
+      --farm-muted: #50584b;
+      --farm-green: #31523a;
+      --farm-line: #d7ddcb;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--farm-paper);
+      color: var(--farm-ink);
+      font-family: Nunito, system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .farm-header, .page, .finance-chart h3, figcaption, .farm-contact address {
+      text-align: center;
+    }
+
+    a {
+      color: var(--farm-green);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #47743e;
+      outline-offset: 4px;
+    }
+
+    .farm-header {
+      padding: clamp(1.35rem, 3vw, 2.5rem) 1.15rem 1rem;
+      background: var(--farm-panel);
+      border-bottom: 1px solid var(--farm-line);
+    }
+
+    .farm-brand {
+      margin: 0;
+      color: #000;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .farm-nav {
+      padding: 0;
+      margin-top: .9rem;
+    }
+
+    .farm-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .45rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .farm-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-width: 6rem;
+      text-decoration: none;
+      min-height: 2.75rem;
+      margin: 0;
+      padding: .6rem .8rem;
+      border-radius: .55rem;
+      color: var(--farm-muted);
+      font-weight: 700;
+    }
+
+    .farm-nav-link i {
+      color: inherit;
+    }
+
+    .farm-nav-link:hover,
+    .farm-nav-link[aria-current="page"] {
+      color: var(--farm-green);
+      background: #e6ebdb;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: clamp(1.15rem, 4vw, 3rem);
+    }
+
+    h2 {
+      color: var(--farm-ink);
+    }
+
+    .farm-intro h2, .gallery-heading h2 {
+      margin: 0 0 1.2rem;
+      font: 500 clamp(2.15rem, 4vw, 4.25rem)/1.08 Georgia, serif;
+      letter-spacing: -.045em;
+    }
+
+    h2 {
+      margin: 0 0 1.15rem;
+      font-size: 1.45rem;
+    }
+
+    .farm-intro {
+      padding: 1rem 0 2rem;
+    }
+
+    .farm-intro > p:not(.farm-stats-period), .gallery-heading p {
+      max-width: 58ch;
+      margin-inline: auto;
+      color: var(--farm-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .photo-card {
+      margin: 0;
+    }
+
+    .farm-contact a {
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .farm-finances {
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--farm-line);
+    }
+
+    .farm-stats-period {
+      margin: 1.5rem 0 .75rem;
+      color: var(--farm-muted);
+      font-size: .85rem;
+      font-weight: 800;
+    }
+
+    .farm-facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .9rem 2.5rem;
+      margin: 0;
+    }
+
+    .farm-facts > div {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .farm-facts dd {
+      margin: 0 0 .2rem;
+      color: var(--farm-green);
+      font: 500 2.65rem/1 Georgia, serif;
+    }
+
+    .farm-facts dt, .farm-contact dt {
+      color: var(--farm-muted);
+      font-size: .9rem;
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: 1rem;
+    }
+
+    .finance-chart {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(1rem, 2vw, 1.5rem);
+      border: 1px solid var(--farm-line);
+      border-radius: .65rem;
+      background: var(--farm-panel);
+    }
+
+    .finance-chart h3 {
+      margin: 0 0 1rem;
+      color: var(--farm-ink);
+      font-size: 1.15rem;
+    }
+
+    .finance-chart figcaption {
+      margin-top: auto;
+      padding-top: .75rem;
+      border-top: 1px solid var(--farm-line);
+      color: var(--farm-muted);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .farm-contact dl {
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .farm-contact dt {
+      margin-bottom: .2rem;
+    }
+
+    .farm-contact dd, .farm-contact address {
+      margin: 0;
+    }
+
+    .gallery-heading {
+      margin-bottom: 2rem;
+    }
+
+    .gallery-heading p {
+      max-width: 54ch;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .photo-card a {
+      display: block;
+      border-radius: .6rem;
+      overflow: hidden;
+      background: #dce1d2;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .photo-dialog {
+      position: fixed;
+      max-width: min(94vw, 68rem);
+      max-height: 92vh;
+      padding: 2.6rem 1rem 1rem;
+      border: 0;
+      border-radius: .7rem;
+      background: var(--farm-panel);
+      color: var(--farm-ink);
+    }
+
+    .photo-dialog::backdrop {
+      background: #161a14c9;
+    }
+
+    .photo-dialog figure {
+      margin: 0;
+    }
+
+    .photo-dialog img {
+      display: block;
+      max-width: 100%;
+      max-height: 73vh;
+      object-fit: contain;
+    }
+
+    .photo-close {
+      position: absolute;
+      top: .35rem;
+      right: .6rem;
+      width: 2rem;
+      height: 2rem;
+      border: 0;
+      border-radius: .3rem;
+      background: #e6ebdb;
+      color: var(--farm-ink);
+      font-size: 1.2rem;
+    }
+
+    .farm-footer {
+      padding: clamp(1.75rem, 4vw, 2.75rem) 1.15rem 1.25rem;
+      border-top: 1px solid var(--farm-line);
+      background: var(--farm-panel);
+    }
+
+    .footer-caption {
+      margin: 1.65rem 0 0;
+      color: var(--farm-muted);
+      font-size: .86rem;
+    }
+
+    @media (max-width: 640px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="scripts/gallery.js" defer></script>
+</head>
+<body>
+  <header class="farm-header">
+    <h1 class="farm-brand">Haljava OÜ</h1>
+    <nav class="farm-nav" aria-label="Main navigation">
+      <ul class="farm-nav-list">
+          <li>
+            <a class="farm-nav-link" href="./index.html">
+              <i class="bi bi-house-door" aria-hidden="true"></i><span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a class="farm-nav-link" href="./photos.html" aria-current="page">
+              <i class="bi bi-images" aria-hidden="true"></i><span>Photos</span>
+            </a>
+          </li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page">
+    <main id="content">
+      <header class="gallery-heading">
+        <h2>Farm photos</h2>
+        <p>Views of Haljava’s barns and dairy herd.</p>
+      </header>
+
+      <div class="gallery">
+        <!-- The photo of Asse is from Harju Elu, “Kuhu küll kõik lehmad jäid,” June 2018. -->
+        <figure class="photo-card">
+          <a href="assets/photos/haljava-asse.jpg" data-photo aria-label="Enlarge photo of Asse">
+            <img src="assets/photos/haljava-asse.jpg" width="1024" height="683" loading="lazy"
+                 alt="Asse, a black dairy cow with a white patch on her forehead, inside the barn">
+          </a>
+        </figure>
+        <figure class="photo-card">
+          <a href="assets/photos/barn-exterior.png" data-photo aria-label="Enlarge photo of the barn exterior">
+            <img src="assets/photos/barn-exterior.png" width="474" height="303" loading="lazy"
+                 alt="Dairy barn entrance with a peaked roof and a silo beside it">
+          </a>
+        </figure>
+        <figure class="photo-card">
+          <a href="assets/photos/cows-at-feed-bunk.png" data-photo aria-label="Enlarge photo of the cows at the feed bunk">
+            <img src="assets/photos/cows-at-feed-bunk.png" width="474" height="283" loading="lazy"
+                 alt="Black and white dairy cows eating feed inside the barn">
+          </a>
+        </figure>
+        <figure class="photo-card">
+          <a href="assets/photos/barn-aerial.png" data-photo aria-label="Enlarge the aerial photo of the barns">
+            <img src="assets/photos/barn-aerial.png" width="474" height="303" loading="lazy"
+                 alt="Aerial view of a long dairy barn and neighboring farm buildings">
+          </a>
+        </figure>
+        <figure class="photo-card">
+          <a href="assets/photos/feeding-aisle.png" data-photo aria-label="Enlarge photo of the feeding aisle">
+            <img src="assets/photos/feeding-aisle.png" width="426" height="240" loading="lazy"
+                 alt="A row of dairy cows feeding along an aisle inside the barn">
+          </a>
+        </figure>
+      </div>
+
+      <dialog class="photo-dialog" aria-label="Enlarged farm photo">
+        <form method="dialog">
+          <button type="submit" class="photo-close" aria-label="Close photo">×</button>
+        </form>
+        <figure>
+          <img alt="">
+        </figure>
+      </dialog>
+    </main>
+  </div>
+  <footer class="farm-footer">
+    <section class="farm-contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <dl>
+        <div>
+          <dt>Address</dt>
+          <dd><address>Tiidu, Haljava küla, Jõelähtme vald<br>Harju maakond 75224, Estonia</address></dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd><a href="tel:+3725689683">+3725689683</a></dd>
+        </div>
+        <div>
+          <dt>Registry code</dt>
+          <dd>10449273</dd>
+        </div>
+      </dl>
+    </section>
+    <p class="footer-caption">Haljava OÜ · Harju County, Estonia</p>
+  </footer>
+</body>
+</html>
